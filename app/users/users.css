@@ -1,0 +1,80 @@
+.user-container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.user-container h2 {
+  margin-bottom: 15px;
+  color: #1f2937;
+}
+
+.user-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.user-form input,
+.user-form select {
+  padding: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.user-form button {
+  padding: 8px 16px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.user-form button:hover {
+  background: #1e40af;
+}
+
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+  text-align: left;
+}
+
+.user-table th {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.user-table button {
+  padding: 5px 10px;
+  margin-right: 5px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.user-table button:hover {
+  opacity: 0.8;
+}
+
+.user-table .delete {
+  background: #ef4444;
+  color: white;
+}
+
+.user-table .delete:hover {
+  background: #b91c1c;
+}
