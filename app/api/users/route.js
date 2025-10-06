@@ -1,12 +1,11 @@
+// app/api/users/route.js
 import { NextResponse } from "next/server";
 import User from "@/models/User";
 import { connectDB } from "@/lib/mongodb";
 
-// Connect to MongoDB
-await connectDB();
-
-// GET all users
+// ✅ GET all users
 export async function GET() {
+  await connectDB(); // connect inside handler
   try {
     const users = await User.find();
     return NextResponse.json(users, { status: 200 });
@@ -16,8 +15,9 @@ export async function GET() {
   }
 }
 
-// POST (create a new user)
+// ✅ POST (create a new user)
 export async function POST(req) {
+  await connectDB(); // connect inside handler
   try {
     const { name, email, role } = await req.json();
     const newUser = new User({ name, email, role });

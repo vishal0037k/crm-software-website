@@ -1,11 +1,11 @@
+// app/api/tasks/route.js
 import { NextResponse } from "next/server";
 import Task from "@/models/Task";
 import { connectDB } from "@/lib/mongodb";
 
-await connectDB();
-
-// GET all tasks
+// ✅ GET all tasks
 export async function GET() {
+  await connectDB(); // move inside handler
   try {
     const tasks = await Task.find();
     return NextResponse.json(tasks, { status: 200 });
@@ -15,8 +15,9 @@ export async function GET() {
   }
 }
 
-// POST (create new task)
+// ✅ POST (create new task)
 export async function POST(req) {
+  await connectDB(); // move inside handler
   try {
     const { title, description, assignedTo, dueDate, status, priority, tags } = await req.json();
 
