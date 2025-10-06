@@ -1,14 +1,16 @@
+// app/api/tasks/[id]/route.js
 import { NextResponse } from "next/server";
 import Task from "@/models/Task";
 import { connectDB } from "@/lib/mongodb";
 
-await connectDB();
-
-// PUT (update task by ID)
+// ✅ Update task by ID (PUT)
 export async function PUT(req, { params }) {
+  await connectDB();
   try {
     const { id } = params;
-    if (!id) return NextResponse.json({ message: "ID required" }, { status: 400 });
+    if (!id) {
+      return NextResponse.json({ message: "ID required" }, { status: 400 });
+    }
 
     const body = await req.json();
 
@@ -17,8 +19,9 @@ export async function PUT(req, { params }) {
       runValidators: true,
     });
 
-    if (!updatedTask)
+    if (!updatedTask) {
       return NextResponse.json({ message: "Task not found" }, { status: 404 });
+    }
 
     return NextResponse.json(updatedTask, { status: 200 });
   } catch (err) {
@@ -27,15 +30,20 @@ export async function PUT(req, { params }) {
   }
 }
 
-// DELETE (delete task by ID)
+// ✅ Delete task by ID (DELETE)
 export async function DELETE(req, { params }) {
+  await connectDB();
   try {
     const { id } = params;
-    if (!id) return NextResponse.json({ message: "ID required" }, { status: 400 });
+    if (!id) {
+      return NextResponse.json({ message: "ID required" }, { status: 400 });
+    }
 
     const deletedTask = await Task.findByIdAndDelete(id);
-    if (!deletedTask)
+
+    if (!deletedTask) {
       return NextResponse.json({ message: "Task not found" }, { status: 404 });
+    }
 
     return NextResponse.json({ message: "Task deleted successfully" }, { status: 200 });
   } catch (err) {
